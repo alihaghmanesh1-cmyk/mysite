@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>قوانین دادگاه کیفری</title>
+  <style>
+    :root {
+      --color-primary: #003366; /* آبی تیره */
+      --color-secondary: #336699; /* آبی متوسط */
+      --color-accent: #99c2ff; /* آبی روشن */
+      --color-bg: #e6f0ff; /* آبی خیلی روشن */
+      --color-card: #ffffff; /* سفید */
+      --color-text-dark: #0a1a33; /* آبی خیلی تیره */
+      --color-text-muted: #4d6680; /* آبی خاکستری */
+      --shadow: 0 6px 16px rgba(0, 51, 102, 0.3);
+
+      --color-headline-bg: #66a3ff; /* آبی متمایل به روشن */
+      --color-headline-text: #003366; /* آبی تیره */
+      --color-headline-shadow: rgba(0, 51, 102, 0.3);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Vazirmatn", "IRANSans", Segoe UI, Tahoma, sans-serif;
+      background-color: var(--color-bg);
+      margin: 0;
+      padding: 24px;
+      color: var(--color-text-dark);
+      line-height: 1.7;
+    }
+    header.site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-card);
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+    header .title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+    header .subtitle {
+      font-size: 14px;
+      opacity: 0.85;
+      color: var(--color-bg);
+      font-weight: 600;
+      font-style: normal;
+    }
+    main.container {
+      max-width: 1100px;
+      margin: 28px auto;
+    }
+    .headline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--color-headline-bg);
+      color: var(--color-card);
+      box-shadow: 0 4px 10px rgba(219, 102, 255, 0.4);
+      user-select: none;
+      margin-bottom: 24px;
+      margin-top: 24px; /* اضافه شده برای فاصله از هدر */
+    }
+    .headline h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-shadow: 0 1px 3px var(--color-headline-shadow);
+      color: var(--color-headline-text);
+    }
+    .headline .small h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--color-headline-text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--color-card);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 51, 102, 0.35);
+    }
+    .card h3 {
+      margin: 0 0 14px 0;
+      font-size: 18px;
+      color: var(--color-primary);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .rules-list {
+      list-style: decimal;
+      padding-inline-start: 24px;
+      margin: 0;
+      color: var(--color-text-dark);
+    }
+    .rules-list li {
+      margin: 9px 0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--color-accent), #cce0ff);
+      font-weight: 600;
+      color: var(--color-primary);
+      box-shadow: 1px 1px 5px rgba(0, 51, 102, 0.1);
+      transition: background-color 0.25s ease;
+    }
+    .rules-list li:hover {
+      background: var(--color-secondary);
+      color: var(--color-card);
+      cursor: default;
+    }
+    /* تغییر در بخش داوران */
+    .judges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 880px) {
+      .judges {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .judges {
+        grid-template-columns: 1fr;
+      }
+    }
+    .judge {
+      background: var(--color-card);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .judge:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 24px rgba(51, 102, 153, 0.6);
+      z-index: 20;
+      position: relative;
+    }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #cce0ff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 6px rgba(51, 102, 153, 0.3);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .judge:hover .avatar img {
+      transform: scale(1.2);
+    }
+    .judge h4 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--color-primary);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .judge p {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    footer.creators {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--color-secondary);
+      color: var(--color-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(51, 102, 153, 0.45);
+      user-select: none;
+    }
+    .creators-list {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .creator {
+      background: var(--color-accent);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-weight: 600;
+      color: var(--color-primary);
+      transition: background-color 0.3s ease;
+      user-select: text;
+    }
+    .creator:hover {
+      background: var(--color-primary);
+      color: var(--color-card);
+      cursor: default;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <main class="container">
+
+    <!-- هدر -->
+    <header class="site-header">
+      <div>
+         <div class="title">قوانین دادگاه کیفری</div>
+        <div class="subtitle">سامانهٔ نمایش دسته‌بندی قوانین و معرفی داوران</div>
+      </div>
+    </header>
+
+    <!-- تیتر -->
+    <section class="headline">
+      <h2> سر تونل دار ></h2>
+      <div class="small"> <h3> امیرپدوفیل </h3> </div>
+    </section>
+
+    <!-- چهار دسته قوانین -->
+    <section class="grid">
+      <div class="card">
+        <h3>قوانین خفتی تویپری</h3>
+        <ol class="rules-list">
+          <li> کل خفتی داخل پیوی با ۱۰ تا ناموسی استارت میشه
+نکته : ۱۰ ناموسی باید بدون لرز باشه و مثلا کسننخ جز ۱۰ تا ناموسی حساب نیست! </li>
+          <li>  طریقه شروع کردن خفتی به این شکل میتونه باشه که کلر y یک شمارشی کامل داخل پیوی کلر x بزنه به طور مثال:
+
+کس 
+مس
+نس
+تس
+۱
+۲
+۳
+۴
+۵
+۶
+۷
+۸
+۹
+۰
+
+نکته: در این صورت کلر x میتواند یک شمارشی کامل بزنه و کلو وین کنه! </li>
+          <li> شمارشی درست باید به این صورت باشه ۴ تا محوی یعنی کلمه دو حرفی قبل از شمارشی ارسال شود :
+
+کس 
+مس
+نس
+تس 
+
+نکته: درصورت ارسال نکردن محوی قبل از شمارش شمارش شما فاقده و صحت نداره. </li>
+          <li> رسال استیکر یا مدیا ، ایموجی رگباری ، اسپم باخت ، سلف باخت و نداشتن ریکورد از حین کل باخت محسوب میشه.
+
+نکته : هردو کلر میتواند از شمارشی که زدند یا خوردند تا ۱۰۰۰ بار درخواست ریکورد کنند و ندادن ریکورد باخت مستقیمه. </li>
+          <li> 
+در صورت خفتی دادن حتی اگه کلکات هم باشی خفتی درسته و وقتی خفتی دادین بنر کلکاتی شما فاقد میشه. </li>
+          <li> بعد از زدن شمارشی درست باید طرفین روی پروفایل کلر مقابل کلیک کنند و روی ریکورد پروفایلشون رو نشون بدند
+  </li>
+        </ol>
+        <p class="note"></p>
+      </div>
+
+      <div class="card">
+        <h3>قوانین ویسکلری و فست</h3>
+        <ol class="rules-list">
+          <li> کلینگ / کل ویسکلری فست - این نوع جولان یا ذکر متنی درش فاقد هست و باید با هماهنگی روی کال با داور یا طرف مورد نظر صورت بگیره مثال " درخواست کل ویسکل فست 20min با شخص/ساید ......... را دارم ، نکته¹ " ذکر طرفین توی هماهنگی مهم هستش اینکه با شخص مورد نظر میکلید یا با یه ساید ، داخل کل فست شما باید یه تیک بدون تپق و نویز و خش به طوری که صدا واضح مشخص باشد با سرعت کلمات گفته بشن  نکته² " کل فست خفتی ندارد و حتماً نیاز به هماهنگی دارد ، داخل کل فست ناواضح کلیدن یا تکرار بیش از حد کلمات به طور 6 کلمه تکراری پشت سر هم فاقد و باخت مستقیم است ، نکته³ " واضح نکلیدن و مشخص نبودن و فحش ها اخطار دارد هر کل فست با قوانین مادر حق اوانس 2/2 بیشتر ندارد اما داخل هماهنگی میتواند 3/3 آوانس هم توافق و ذکر شود ، داخل کل فست تایم اوت و استراحت و تایم ووید وجود نداره و باید کلرین دوطرف یه تیک تا زمانی که داخل هماهنگی ذکر کرده اند به کلیدن ادامه بدن ، نکته⁴ " در صورت باگ شدن و پریدن مایک با مدرک اسکرین ریکورد میتونید به داور و طرف مورد نظر این ریکورد و مدرک رو نشون بدید و کل قبلی فاقد میشه و میتونید دوبار به شخص یا ساید مقابل درخاست کلیدن بدید با هماهنگی ، نکته⁵ " داخل کل فست سفیدی ندادن و مکث بسیار مهم هستش و حق آوانسی ندارد و باخت طرفین به طور مستقیم میخورد اما به دلیل باگ کال ها سفیدی مایک اگر بیشتر از 4ثانیه طول بکشد و همزمان طرف مقابل طی این زمان هیچ صدایی ازش نباشه باختش مستقیم میخوره البته اگه باگ باشه مدرک اسکرین ریکورد به طرفین نشون بده فاقده ، نکته⁶ " در کل فست بالاخاه وجود ندارد و کلیدن باید 1Vs1 باشد نکته⁷ " کل فست تعداد کلرین و طرفین محدود هست حتی اگر ساید به ساید باشد باید از هر ساید یک نفر انتخاب شود با برگزیده ساید مقابل کلیدن رو ادامه بدن اما چون کل سایدی هست میشود تا 3/3 کل انجام شود با همین روش تعداد برد هر ساید بیشتر باشد ساید برنده که تعداد برد بیشتری دارد است ، اما در کلیدن شخص با شخص یکبار کل صورت میگیرد </li>
+          
+        </ol>
+      </div>
+      <div class="card">
+        <h3>قوانین لرز </h3>
+        <ol class="rules-list">
+          <li> تکس های مجاز کل لرز :
+
+سکس 
+لش 
+وا 
+کس 
+مست 
+خار 
+سگ </li>
+          <li> شما باید وقتی جولان کل لرز میدید تو تونل بگید سره چند خط و چند محوی کل شکل بگیره مثلا میگید 2 خط و 2 محوی ؛ اگر تو تکسای که میدید زیر 2خط باشه اخطار دریافت میکنید و اگر یکی از طرفین دو تکس بده و تکسی از کلر مقابل دریافت نکرده باشه کلر مقابل باختش میخوره </li>
+         <li> رو ریک نبودن و توهین به داور باخت مستقیم 
+ </li>
+ <li>  رسال مدیا ، الصاق ، اتو کلیکر ، استیکر ، اسپم باخت مستقیم  </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3> قوانین فیلترینگ و سایبری</h3>
+        <ol class="rules-list">
+          <li> 
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 قوانین عاج
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 ق عاج
+          </br>
+در مرحله بعدی باید مشخص کنیبا چه نسخه روبیکا میکلی
+
+نسخه های روبیکا
+
+1.0.8
+
+1.1.2
+
+1.4.7
+
+1.4.9
+
+1.7.4
+
+2.0.5
+
+2.1.2
+
+2.2.1
+
+2.5.8
+
+2.8.4
+
+2.9.5
+
+جدید ترین نسخه را میتونید از گوگل پلی دانلود کنید
+برای مثال
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 قوانین هایسون نسخه 1.7.4 ...
+
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 قوانین هایسون نسخه روبیکا 2.9.5 ...
+
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 قوانین هایسون نسخه روبیک 2.2.1 ...
+
+تو این مرحله که مرحله اخر هم هست باید تایین کنی طرف باید از فیلترینگ بکشه کنار یا سیک بزنه یا بنر
+برای مثال 
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 قوانین هایسون نسخه روبیکا 2.9.5 سر سیک از فیلترینگ
+کل فیلترینگ از تایم 9:30 تا 22:22 تاریخ 1398/09/29 قوانین هایسون نسخه روبیکا 2.9.5 سر 100 بنر
+
+نوع روی نوع باخت مستقیم
+اموزش کل تعلیق
+
+کل تعلیق باید گارد یا چنلی که کلر ها در تونل قرار میدهند توسط داور تایید بشه و بعد از ان شروع به فیلتر کردن بکنند
+
+تونل باید گروه باشد و به نام تونل ثبت شده باشد
+
+اعضای تونل
+
+کلر 1 *
+
+کلر 2 *
+
+داور *
+
+چکر 1
+
+چکر 2
+
+چکر 3
+
+اکانت زاپاس کلر 1 (مهم نیست)
+
+اکانت زاپاس کلر 2 (مهم نیست)
+
+اعضای گارد یا خانواده کلر ها 
+
+                        قوانین تونل
+
+حق نوع دادن را داور در اختیار دارد و 1 توهین به داور = فیک شدن بنر
+
+نوع داور باید به این شکل باشد
+
+کل تعلیق گارد تایم بعد از ریپ قوانین هایسون نسخه روبیکا 2.9.5 سر سیک از فیلترینگ و انتقال قفلی ها  و ...
+
+کل تعلیق چنل تایم بعد از ریپ ق هایسون نسخه روبیکا 2.9.5 سر 1000 بنر  و ...
+
+داور باید حق داوری رو از خالق قوانین یا لیدر قوانین بگیرد
+چکر باید حق چکری را از داور بگیرد
+
+بعد از ورود همه اعزا کل بعد از اعلام امادگی دو کلر استارت میشود
+کل پایان نداره تا وقتی یکی از چنل ها و یا یکس از گارد ها فیلتر بشه
+دو چنل و یا گارد به انتخاب داور میباشد
+
+کلر باید زود تر حریف چنل یا گارد رو فیلتر بکنه تا حق بنر رو از داور بگیره
+ادامه... </li>
+          <li> داور باید لینک هارو پک کنه تا لینک ها از هیچکدوم از دو کلر نباشه و اگر باشه حق داوری داور باطل میشه
+
+اگه ریپ زدن کلر از نوع چند ساعت یا حتی چند دقیقه دیر تر بود نوع نامعتبره
+
+ایجاد تورنمنت قوانین خاسی نداره و خیلی ساده انجام میشه
+
+چکر باید حداقل 6 بنر برد داشته باشه
+
+تقییر ایدی لینک چنل لینک گارد و مسعله های این چنین باخت مستقیم و کلر حریف حق بنر داره
+
+ثبت تمام بنر ها باید در کینگ خبری فیلترینگ ثبت شود و هیچ ربطی به تایپری ندارد
+
+ایجاد هویت
+
+تمامی هویت های فیلترینگ باید با Khaleghiat قفل شوند 
+
+کل کردن با  هویت قفل شده با Creator بنر فیک محسوب میشود
+@Khaleghiat_Hayson
+برای مثال قفل کردن هایسون به این شکل است
+
+اولیت با خالیقت است در صورت فیلتر شدن قفل خالیقت ... میتوان از The Khaleghiat نیز استفاده کرد .
+
+هویت میتواند مثل تایپری بای تایپ و کل کات تغیر کند فقط با اسم بای فیلترینگ و کل کات
+
+به هیچ عنوان هویت بای فیلترینگ مجاز به کل فیلترینگ کردن ندارد در صورت بنر کردن (بنر فیک محسوب میشود)
+
+                   ثبت جولان
+
+ثبت در کینگ خبری فیلترینگ 
+
+کلر پس از سین جولان حتما باید در تونل حضور داشته باشد
+
+فردی اگر ادعای فیلترینگ کرد چه جولان و چه نوع به او بدند حتما باید کل رو انجام بده (اگر ندهد سیک اون هویت خورده)
+
+جولان رو جولان باخت
+
+نوع رو نوع باخت 
+
+جولان با نوع نامعتبر باخت 
+
+                   ادامه قوانین
+
+ثبت کل کات و بای فیلترینگ در کینگ خبری فیلترینگ امکان پذیر است
+
+کلر قبل از میتونه 3 درخواست انجام بده (درخاست شات از چت با دادستانی/درخاست شماره اکانت / درخاست شات از قفلی و... )
+
+فقط داور حق کینگ خبری فیلترینگ زدن یا ادمین شدن در ان را  دارد
+
+نکته:ویرایش جولان باخت محسوب میشه
+
+نکته:5استیکر بعد نوع باخت میشه
+
+نکته: جولان و بنر حتما باید در کینگ خبری فیلترینگ ثبت بشه
+          </BR>
+</li>
+<li>
+کلینگ / کل ویسکلری فست - این نوع جولان یا ذکر متنی درش فاقد هست و باید با هماهنگی روی کال با داور یا طرف مورد نظر صورت بگیره مثال " درخواست کل ویسکل فست 20min با شخص/ساید ......... را دارم ، نکته¹ " ذکر طرفین توی هماهنگی مهم هستش اینکه با شخص مورد نظر میکلید یا با یه ساید ، داخل کل فست شما باید یه تیک بدون تپق و نویز و خش به طوری که صدا واضح مشخص باشد با سرعت کلمات گفته بشن  نکته² " کل فست خفتی ندارد و حتماً نیاز به هماهنگی دارد ، داخل کل فست ناواضح کلیدن یا تکرار بیش از حد کلمات به طور 6 کلمه تکراری پشت سر هم فاقد و باخت مستقیم است ، نکته³ " واضح نکلیدن و مشخص نبودن و فحش ها اخطار دارد هر کل فست با قوانین مادر حق اوانس 2/2 بیشتر ندارد اما داخل هماهنگی میتواند 3/3 آوانس هم توافق و ذکر شود ، داخل کل فست تایم اوت و استراحت و تایم ووید وجود نداره و باید کلرین دوطرف یه تیک تا زمانی که داخل هماهنگی ذکر کرده اند به کلیدن ادامه بدن ، نکته⁴ " در صورت باگ شدن و پریدن مایک با مدرک اسکرین ریکورد میتونید به داور و طرف مورد نظر این ریکورد و مدرک رو نشون بدید و کل قبلی فاقد میشه و میتونید دوبار به شخص یا ساید مقابل درخاست کلیدن بدید با هماهنگی ، نکته⁵ " داخل کل فست سفیدی ندادن و مکث بسیار مهم هستش و حق آوانسی ندارد و باخت طرفین به طور مستقیم میخورد اما به دلیل باگ کال ها سفیدی مایک اگر بیشتر از 4ثانیه طول بکشد و همزمان طرف مقابل طی این زمان هیچ صدایی ازش نباشه باختش مستقیم میخوره البته اگه باگ باشه مدرک اسکرین ریکورد به طرفین نشون بده فاقده ، نکته⁶ " در کل فست بالاخاه وجود ندارد و کلیدن باید 1Vs1 باشد نکته⁷ " کل فست تعداد کلرین و طرفین محدود هست حتی اگر ساید به ساید باشد باید از هر ساید یک نفر انتخاب شود با برگزیده ساید مقابل کلیدن رو ادامه بدن اما چون کل سایدی هست میشود تا 3/3 کل انجام شود با همین روش تعداد برد هر ساید بیشتر باشد ساید برنده که تعداد برد بیشتری دارد است ، اما در کلیدن شخص با شخص یکبار کل صورت میگیرد
+
+
+</li>
+
+<li>
+
+  کل Hacking: ساخت یک RAT با هر ابزاری که خواستی و این RAT برای Windows باشه و پسوند اون .exe باشه مخصوص Windows و تنظیمات RAT هم اینجوری باشه وقتی نصب شد 30 ثانیه مکث کنه و بعد عملیات مخرب خودشو شروع کنه و سپس این RAT قابلیت Spread Shoutout داشته باشه و به هر وسیله که بهش وصله از WiFi تا USB و CD هست RAT منقل شه به داخل اینا و این RAT همه جا پخش شه و داده های رفت و برگشت هم با تمام قدرت رمزگذاری شن و با قابلیت Compress Server ارتباط RAT با Server رمزنگاری و فشرده شه و تنظیمات ظاهری Rat هم با پسوند .jpg باشه ولی در اصل همون پسوند .exe هست و سپس با نصب این را Task manager از کار بیوفته و MsConfig هم از کار بیوفته و از یک تنظیماتی برای مبهم سازی کد داخل RAT استفاده شه تا این RAT توسط Anti Virus ها تشخیص پذیری برای اینکه Virus هست کمتر شه و سپس با حمله Ziro day خود RAT به کامپیوتر با Uas Exploit addon بیاد و Control کامل Windows رو به دست بگیره اگه شد و کامپیوتر آسیب پذیر بود به Exploit و بیاد دسترسی خودشو به کامپیوتر از کاربر عادی به Administrators تغییر بده و روی کل فرایند های کامپیوتر دسترسی داشته باشه و کاری که باید این RAT بکنه اینه به کل File های کامپیوتر فرد دسترسی پیدا کنه و قابلیت Delete یا Kill یا Download برای هکر و یا باز کردن برنامه تویه سرور هکر و بتونیم به صورت زنده از طریق وب کم فرد را دید بزنیم و از طریق یک System رمزنگاری شده یک Chat بین هکر و قربانی ایجاد کنیم و تویه اون چت دو طرف بتونن باهم حرف بزنن و یکی دیگه از قابلیت ها هم دیدن صفحه Windows قربانی باشه و یک Keylogger Online هم داشته باشه که Target هر چیزی را کلیک کرد تویه Page اون Keylogger به صورت log ثبت شه و یکی دیگه از قابلیت هاش هم این باشه بتونیم محل قرار گیری CD در کامپیوتر رو از دور باز و بسته کنیم و بتونیم cmd کامپیوتر را از دور کنترل کنیم و دستور های مخرب روش تست کنیم و بتونیم از راه دور کامپیوتر را به url های خودمون هدایت کنیم و قابلیت Delete کردن Cooki ها داشته باشیم و RAT ای که میسازیم حداقل 1 icone داشته باشه و وقتی RAT را باز کردیم یک تصویر به دلخاه با پسوند jpg یا PNG باز شه و قابل تماشا باشه و IP و PORT ارتباط Server با RAT هم دلخاه باشه با قوانین سایبرینگ تایم 30 min ریکورد الزامی نیست و به هر روشی خواستی میتونی نوعو حل کنی و حتما کار هایی که گفته شده باید انجام شه.
+
+</li>
+
+<li>
+
+  کل سایبری تولید رمز عبور و پسورد تصادفی آنلاین بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سرسیک
+https://kitset.ir/technology/random-password-generator?lengthPassword=18&numbers=&lowercase=&uppercase=&specialCharacter=
+کل سایبری نمایش شماره آدرس IP آی پی 
+بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سر سیک
+https://kitset.ir/technology/what-is-my-ip-address
+کل سایبریتبدیل آنلاین تایم استمپ به تاریخ شمسی ، میلادی و برعکس بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سرسیک از مجازی
+https://kitset.ir/technology/timestamp-date-converter#timestamp-to-date
+کل سایبری ساخت کیو آر کد QR Codeبدون استفاده از ترموکس و لینوکس تایم ازاد  ق ازاد سر سیک از مجازی
+https://kitset.ir/code/qrcode#result-qr
+کل سایبری ساخت بارکد خطی و میله ای
+بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سر سیک از مجازی
+https://kitset.ir/code/barcode#result
+کل سایبری جستجو و استعلام آنلاین کد ملی شهرهای ایران بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سر سیک از مجازی
+
+https://kitset.ir/other/search-national-city-number
+کل سایبری تشخیص و استعلام آنلاین شماره پلاک خودرو شهرهای ایران بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سر سیک از مجازی 
+https://kitset.ir/other/search-car-id#result
+کل سایبری محاسبه آنلاین نمره Overall آزمون آکادمیک و جنرال IELTSبدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سر سیک
+https://kitset.ir/other/ielts-overall-band-score-calculator#result
+کل سایبری ساخت تصادفی پسورد اسنپ چت
+بدون استفاده از ترموکس و لینوکس تایم ازاد سر سیک از مجازی
+https://kitset.ir/technology/snapchat-password-generator
+کل سایبری محاسبه آنلاین لگاریتم در مبنای 10 و 2 و .... بدون استفاده از ترموکس و لینوکس تایم 5مین ق ازاد سر سیک از مجازی
+https://kitset.ir/math/logarithm-calculator
+محاسبه آنلاین نسبت طلایی مستطیل 
+تایم5مین ق ازاد سر سیک
+https://kitset.ir/math/golden-ratio-calculator#result
+محاسبه آنلاین هزینه ثبت انتقال سند خودرو در دفترخانه اسناد رسمی خودرو پژو تایم 5مین ق ازاد سر سیک
+https://kitset.ir/financial/calculate-cost-transferring-car-document#result
+کل سایبری ساخت تصادفی پسورد اسنپ چت
+بدون استفاده از ترموکس و لینوکس تایم ازاد سر سیک از مجازی
+https://kitset.ir/technology/snapchat-password-generator
+
+</li>
+<li>
+
+  کل آزاد تبدیل فرکانس
+مقدار 1 تبدیل هکتو هرتز (hectohertz) به طول موج کامپتون پروتون (Proton Compton wavelength) تایم 5مین قوانین آزاد سر سیک
+https://kitset.ir/conversion/frequency-wavelength-converter
+کل سایبری رمز نگاری کلمه hack با 54 الگوریتم بدون استفاده از ترموکس و لینوکس و برنامه تایم 10 مین قوانین ازاد سر سیک
+https://kitset.ir/technology/hash-generator#result
+کل سایبری در اوردن اطلاعات بهترین هکر دنیا یا همون (Raphael Gray) تایم 10 مین قوانین ازاد سر سیک
+http://hakfa.org/the-most-famous-hacker-in-the-world
+کل سایبری دراوردن صفحه اسلی نقشه 3 بعدی زمین(EARTH NULLACHOOL) با استفاده از (سایت) و اپلیکشن (VIDEO DOWNLOADER)و  استفاده از هر برنامه ایی هنگام کل باخت مستقیم تایم 5 مین ق ازاد سرسیک
+https://earth.nullschool.net/
+کل سایبری دراوردن صفحه اسلی نقشه 3 بعدی زمین(EARTH NULLACHOOL) با استفاده از (سایت) و اپلیکشن (VIDEO DOWNLOADER)و  استفاده از هر برنامه ایی هنگام کل باخت مستقیم تایم 5 مین ق ازاد سرسیک
+https://earth.nullschool.net/
+کل سایبری نفوذ به سایت جنگی کشور (Japon) و در آوردن اطلاعات دقیق جنگی کشور (Japon) بدون استفاده از برنامه های (Linux)  و (Payton) و (Looka) و (Termux) و (Terminal) تایم (5.min) بدون قوانین از اول تا اخر رو فیلم و کل هکینگ هک دوربین های مداربسته کشور های (China) و (Iran) و (Japon) بدون استفاده از برنامه های (Linux's) و‌ (Payton) و (Trminall) و (Looka) (Taiem.7.min) بدون قوانین از اول تا اخر رو فیلم و‌ کل سایبری نفوذ به (Appikeishen) (WhatsApp) هم دیگه و در آوردن کد فعال سازی (appikeishen.Watsapp) هم دیگه انتخاب شماره با کلر 2 از اول تا اخر رو فیلم (Taiem.10.min) بدون استفاده از (Barnme) (Linux) و (Terminall) و (Looka) و (Payton) بدون قوانین و کل سایبری ساخت (Viros) برای (Appikeishen.Watsapp) بدون استفاده از برنامه های (Linux's) و (Terminall) و (Payton) و (Looka) از اول تا اخر رو فیلم بدون قوانین (Taiem.azad) و کل هکینگ ساخت لینک هک (Dourbin.Sellfi) بدون استفاده از (Barnme) (Linux's) و (Terminall) و (Payton) و (Loca) و (Termux) از اول تا اخر رو فیلم بدون قوانین (Taiem.azad) سر سیک از مجازی و انتقال تمام قفلی های معتبرت و انتقال تمام روش های سایبریت (Delete) از تمام (Appikeishen) ها چه ایرانی
+
+کل سایبری دراوردن اطلاعات سایت بدون استفاده از ترموکس و لینوکس و برنامه تایم 5 مین قوانین ازاد سرسیک
+https://whois.domaintools.com
+کل سایبری ساخت کد ملی ایرانی معتبر تایم 5 مین قوانین ازاد سر سیک از مجازی
+http://mellicode.azmads.com
+کل سایبری ساخت ایمیل جعلی برای 45 دقیقه معتبر باشه تایم 5 مین قوانین ازاد سر سیک
+www.mohmal.com/fa
+کل سایبری کرک سایت [Meteorology] و دیدن قدرت باد جهان با تصویر تایم 20min قوانین انالیموس سر سیک از مجازی
+http://earth.nullschool.net/#current/wind/surface/level/orthographic=-118.70,-343.64,205/loc=-95.916,30.196
+کل سایبری دراوردن اطلاعات دقیق جنگی هر کشور به انتخاب داور بدون استفاده از (Linux) و (Termux) تایم 10min ق انالیموس سر سیک و انتقال تمام قفلی های معتبر
+http://cybermap.kaspersky.com
+کل سایبری ساخت کد ملی ایرانی معتبر تایم 5 مین قوانین ازاد سر سیک از مجازی
+http://mellicode.azmads.com
+کل سایبری کرک سایت هواپیمایی و در اوردن شماره حراست سازمان هواپیمایی کشور ایران تایم 5 مین قوانین ازاد سر سیک
+حراست سازمان هواپیمایی کشوری 02166078700 این کد میدی تموم
+www.mohmal.com/fa
+کل سایبری ساخت ایمیل جعلی برای 45 دقیقه معتبر باشه تایم 5 مین قوانین ازاد سر سیک
+leakfa.com/hash
+کل سایبری دسترسی به دایرکتوری زنده دوربین های جهانی و دادن تصویر یکی از دوربین ها تایم 15 مین قوانین آزاد سر سیک
+http://www.insecam.org
+کل سایبری در آوردن لوکیشن و اطلاعات و شماره یک دوربین زنده جهان با استفاده از آی پی دوربین (آی پی از طرف داور یا چکر) تایم 17 مین قوانین آزاد سر سیک
+https://myip.ms
+کل سایبری رمزنگاری کلمه (hack) بر ارساس الگوریتم های رمزنگاریmd2/md4/md5/sha1/sha224/Sha256/Sha384/Sha512/224/Sha512/256/sha512/sha3-224/sha3-256/sha3-384/sha3-512/ripemd128/ripemd160/ripemd256/ripemd320/whirlpool/tiger128,3/tiger160,3/tiger192,3/tiger128,4/tiger 160,4/tiger192,4/snefru/snefru256/gost/gost-crypto/adler32/crc32/crc32b/crc32c/fnv132/fnv1a32/fnv164/fnv1a64/Joaat/haval128,3/haval160,3/haval192,3/haval224,3/haval256,3/haval128,4/haval160,4/haval192,4/haval224,4/haval256,4/haval128,5/haval160,5/haval192,5/haval224,5/haval256,5 تایم 15 مین قوانین آزاد سر سیک
+
+</li>
+
+<li>
+
+  کل Cyberi: ساخت یک Script با زبان Python  و Scan سایت پلیس فتاه جمهوری اسلامی ایران که پس از اجرا، ابتدا توهمات بصری ماتریکسی، skull ASCII، crosshair و بارگذاری‌های ساختگی را اجرا کرده سپس بنر هایی با فونت های مختلف با اسم مورد نظر که ما اون رو کلمه "اسم" نمایش داده شه و حتما اسم بنر "اسم" باشه و رمزنگاری شده باشه بنر ها با نوع Hash های AES-128، سپس با DNS resolution و socket.gethostbyname آدرس policefata.ir را به IP تبدیل می‌کند. عملیات Subdomain Enumeration با یک Wordlist دستی شامل ۳۰ زیردامنه مثل www, mail, admin, cpanel و غیره با socket.gethostbyname انجام و زیردامنه‌هایی که IP متفاوت دارند ثبت می‌شود. سپس OS Fingerprinting با ارسال HEAD / HTTP/1.0 به Port 80 و تحلیل پاسخ برای شناسایی Linux یا Windows صورت می‌گیرد. پس از آن یک Port Scanner مولتی‌ترد با بیش از ۲۰۰ Port از پیش تعریف‌شده (COMMON_PORTS) با تکنیک TCP connect scan و threading.Thread و lock اجرا می‌شود؛ هر thread با connect_ex باز بودن Port را بررسی می‌کند و پورت‌های باز در یک لیست مشترک جمع‌آوری می‌شوند. برای هر Port باز، چنانچه در دیکشنری SERVICE_BANNER_PORTS تعریف شده باشد، یک Banner Grabber متناسب با آن سرویس فراخوانی می‌شود: برای FTP, SSH, SMTP, POP3, IMAP, MySQL, RDP, PostgreSQL با socket معمولی و ارسال payload خام یا منتظر دریافت پاسخ؛ برای HTTP و HTTPS با ارسال یک GET request حاوی هدرهای جعلی تولیدشده توسط Faker و کتابخانه fake_http_header (در صورت موجود بودن) و در HTTPS با ssl.wrap_socket و غیرفعال‌سازی verify_mode جهت دور زدن خطای گواهی، سرور را وادار به افشای Server header می‌کند. همچنین Portهای HTTP/HTTPS شناسایی‌شده برای مسیرهای رایج وب مانند /admin, /login, /wp-admin, /phpmyadmin, /.git/, /.env و غیره با روش ارسال GET request و تحلیل HTTP status code پویش می‌شوند (تطابق 200, 301, 302, 403). در ادامه یک فاز exploit شبیه‌سازی‌شده اجرا می‌شود که روی Port 22 یک Brute-force نمایشی با موفقیت root:toor، روی Portهای 80 و 443 یک Web shell با آدرس /shell.php آپلود می‌کند و روی Port 21 دسترسی anonymous را نشان می‌دهد و پس از آن یک progress bar به نام EXFILTRATING و انتقال 847 مگابایت دیتا را چاپ می‌کند. در انتها، تمام داده‌های جمع‌آوری‌شده (IP و لیست پورت‌های باز) با یک کلید AES-128 که از ترکیب یک رشته رمزگشایی‌شده با XOR و padding صفر و ثابت "اسم12" ساخته می‌شود، رمزنگاری شده و خروجی هگز آن به‌عنوان SESSION STAMP نمایش داده می‌شود. تمامی افکت‌ها و متن‌ها با کدهای ANSI رنگی و توابع typewriter چاپ می‌شوند و حتما کل بنر ها با اسم مورد نظر چاپ شوند به Font های مختلف و اسم Drilson با Hash های AES-128 رمزنگاری شه تا اسم قابل تغییر نباشه و پس از اتمام، با فشردن Enter برنامه خاتمه می‌یابد. < تایم 1H > < قوانین CVE و الصاق و کپی‌پیست آزاده > < کد هم نوشتی با ریکورد میری از نتیجه کد توی python ریکورد میگیری اگه درست باشه برنده کل هستی >
+
+</li>
+      
+        </ol>
+      </div>
+    </section>
+
+    <!-- داوران -->
+    <section style="margin-top:18px;">
+      <div class="card">
+        <h3>داوران / چکرز</h3>
+        <div class="judges" role="list">
+          <div class="judge" role="listitem">
+            <div class="avatar">
+              
+            </div>
+            <div>
+              <h4>AMIR PEDOFIL</h4>
+              <p>داور رسمی دادگاه رسالت و چکر رسمی کلری</p>
+            </div>
+          </div>
+
+          <div class="judge" role="listitem">
+            <div class="avatar">
+             
+            </div>
+            <div>
+              <h4> PARSA Underrated</h4>
+              <p>داور دادگاه رسالت و چکر رسمی کلری</p>
+            </div>
+          </div>
+
+          <div class="judge" role="listitem">
+            <div class="avatar">
+              
+            </div>
+            <div>
+              <h4> ALI MOSSAD </h4>
+              <p>داور دادگاه رسالت و چکر رسمی کلری</p>
+            </div>
+          </div>
+
+          <div class="judge" role="listitem">
+            <div class="avatar">
+              
+            </div>
+            <div>
+              <h4> MMD NIKLAVS </h4>
+              <p>داور رسمی دادگاه رسالت    </p>
+            </div>
+          </div>
+
+          <div class="judge" role="listitem">
+            <div class="avatar">
+              
+            </div>
+            <div>
+              <h4>AMIR SHAGI</h4>
+              <p>داور رسمی دادگاه رسالت    </p>
+            </div>
+          </div>
+
+          <div class="judge" role="listitem">
+            <div class="avatar">
+              
+            </div>
+            <div>
+              <h4> LORD LOSIFR </h4>
+              <p>داور رسمی دادگاه رسالت    </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="creators">
+    <div class="creators-list">
+      <div class="creator"> خالق تمامی قوانین سایت > PARSA/MMD/ALI/AMIR   </div>
+      <div class="creator"> سازنده سایت > AMIR PEDOFIL </div>
+       <div class="creator"> هرگونه کپی بردراری از سایت پیگرد قوانونی دارد!  </div>
+    </div>
+    <div class="note">  </div>
+  </footer>
+</body>
+</html>
